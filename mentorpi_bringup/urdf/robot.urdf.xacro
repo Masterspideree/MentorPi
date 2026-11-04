@@ -9,6 +9,7 @@
   <!-- Gazebo-only parts -->
   <xacro:if value="$(arg sim_mode)">
     <xacro:include filename="$(find mentorpi_bringup)/urdf/gazebo_control.xacro"/>
+    <xacro:include filename="$(find mentorpi_bringup)/urdf/sensors.xacro"/>
   </xacro:if>
 
 </robot>

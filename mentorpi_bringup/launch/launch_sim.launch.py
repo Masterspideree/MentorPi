@@ -14,6 +14,12 @@ def generate_launch_description():
 
     world = LaunchConfiguration('world')
 
+    world_arg = DeclareLaunchArgument(
+         'world',
+        default_value=os.path.join(pkg, 'worlds', 'obstacle_course.sdf'),
+        description ='world to load'
+    )
+
     # Gazebo turns package:// mesh paths into model:// paths and looks for them
     # in GZ_SIM_RESOURCE_PATH. Point it at the folder that contains our package.
     desc_share = os.path.dirname(get_package_share_directory('mentorpi_description'))
@@ -43,7 +49,7 @@ def generate_launch_description():
         output='screen')
 
     return LaunchDescription([
-        DeclareLaunchArgument('world', default_value='empty.sdf'),
+        world_arg,
         gz_resources,
         rsp,
         gazebo,
