@@ -104,7 +104,7 @@ def generate_launch_description():
         parameters=[
             {'usb_bus_no': -1},
             {'usb_path': 'null'},
-            {'confiPath': os.path.join(ascamera_pkg, 'configurationfiles')},
+            {'confiPath': '/home/eli/ros2_ws/src/ascamera/configurationfiles'},
             {'color_pcl': True},
             {'pub_tfTree': True},
             {'depth_width': 640},
