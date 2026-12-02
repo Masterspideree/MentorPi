@@ -1,0 +1,15 @@
+[Unit]
+Description=Robot bringup (ROS 2)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=eli
+EnvironmentFile=/etc/robot.env
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/bin/bash -c 'source /opt/ros/jazzy/setup.bash && source /home/eli/ros2_ws/install/setup.bash && exec ros2 launch mentorpi_bringup robot.launch.py'
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
