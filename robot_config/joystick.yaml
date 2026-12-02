@@ -1,0 +1,16 @@
+teleop_twist_joy_node:
+  ros__parameters:
+    require_enable_button: true
+    enable_button: 7        # your deadman button index
+
+    axis_linear:
+      x: 1                  # left stick up/down
+    scale_linear:
+      x: 0.2                # meters per second at full push
+                            # (the robot limits itself to 0.2 anyway)
+
+    axis_angular:
+      yaw: 0                # left stick left/right
+    scale_angular:
+      yaw: 0.5              # radians per second at full push
+                            # (the robot limits itself to 0.5 anyway)
